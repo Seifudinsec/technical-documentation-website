@@ -1,0 +1,202 @@
+@media (max-width: 768px) {
+      #navbar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+ 
+      #main-doc {
+        margin-left: 0;
+        padding: 32px 20px 60px;
+        max-width: 100%;
+      }
+ 
+      .main-section > header {
+        font-size: 20px;
+      }
+ 
+      .main-section code {
+        font-size: 12px;
+        padding: 14px 16px;
+      }
+    }
+
+:root {
+      --bg: #0f0f0f;
+      --surface: #161616;
+      --border: #282828;
+      --accent: #e8490f;
+      --accent-soft: rgba(232,73,15,0.08);
+      --text: #dedad5;
+      --muted: #706c68;
+      --code-bg: #1c1c1c;
+      --nav-width: 290px;
+    }
+ 
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+ 
+    html {
+      scroll-behavior: smooth;
+    }
+ 
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+ 
+    /* ─────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--nav-width);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+    }
+ 
+    #navbar header {
+      padding: 32px 24px 24px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+ 
+    #navbar .nav-link {
+      display: block;
+      padding: 12px 24px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-left: 3px solid transparent;
+      transition: color 0.18s, border-color 0.18s, background 0.18s;
+    }
+ 
+    #navbar .nav-link:hover {
+      color: var(--text);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+ 
+    /* ─────────────────────────────────────
+       MAIN DOC
+    ───────────────────────────────────── */
+    #main-doc {
+      margin-left: var(--nav-width);
+      padding: 60px 64px 100px;
+      max-width: calc(var(--nav-width) + 780px);
+    }
+ 
+    /* ─────────────────────────────────────
+       SECTIONS
+    ───────────────────────────────────── */
+    .main-section {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .main-section:first-of-type {
+      padding-top: 0;
+    }
+ 
+    .main-section > header {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      padding-left: 14px;
+      border-left: 4px solid var(--accent);
+    }
+ 
+    .main-section p {
+      font-size: 15px;
+      color: #b5b0aa;
+      line-height: 1.8;
+      margin-bottom: 18px;
+      max-width: 660px;
+    }
+ 
+    .main-section p strong {
+      color: #e8c89f;
+      font-weight: 600;
+    }
+ 
+    /* ─────────────────────────────────────
+       CODE BLOCKS
+    ───────────────────────────────────── */
+    .main-section code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      display: block;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      color: #c5bfb9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+ 
+    .kw  { color: #e8490f; }
+    .fn  { color: #f0c07a; }
+    .st  { color: #98c87a; }
+    .cm  { color: #545048; font-style: italic; }
+    .nb  { color: #78afd8; }
+ 
+    /* ─────────────────────────────────────
+       LISTS
+    ───────────────────────────────────── */
+    .main-section ul,
+    .main-section ol {
+      list-style: none;
+      margin: 16px 0 20px;
+      padding: 0;
+    }
+ 
+    .main-section li {
+      font-size: 14.5px;
+      color: #b5b0aa;
+      line-height: 1.75;
+      padding: 5px 0 5px 20px;
+      position: relative;
+    }
+ 
+    .main-section li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      color: var(--accent);
+      font-size: 10px;
+    }
+ 
+    /* ─────────────────────────────────────
+       SCROLLBAR
+    ───────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+ 

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rust Language Docs</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav id="navbar">
+        <header>RustLang Reference</header>
+        <a class="nav-link" href="#Introduction">Introduction</a>
+        <a class="nav-link" href="#Ownership_and_Borrowing">Ownership and Borrowing</a>
+        <a class="nav-link" href="#Data_Types">Data Types</a>
+        <a class="nav-link" href="#Control_Flow">Control Flow</a>
+        <a class="nav-link" href="#Structs_and_Enums">Structs and Enums</a>
+        <a class="nav-link" href="#Error_Handling">Error Handling</a>
+    </nav>
+
+    <main id="main-doc">
+
+        <!-- ── 1. Introduction ── -->
+        <section class="main-section" id="Introduction">
+            <header>Introduction</header>
+
+            <p>Rust is a <strong>systems programming language</strong> built for safety, speed, and concurrency. It
+                achieves
+                memory safety without a garbage collector by enforcing strict ownership rules checked at compile time —
+                meaning
+                entire categories of bugs simply cannot exist in valid Rust programs.</p>
+
+            <p>Rust was originally created at Mozilla Research and had its first stable release in 2015. Since then it
+                has
+                expanded well beyond browser engines into web servers, embedded systems, operating system kernels, and
+                command-line tooling.</p>
+
+            <p>The Rust compiler, <strong>rustc</strong>, produces native machine code with performance comparable to C
+                and
+                C++. Its rich type system and borrow checker make runtime crashes the exception rather than the rule.
+            </p>
+
+            <code><span class="cm">// The classic first program</span>
+<span class="kw">fn</span> <span class="fn">main</span>() {
+    println!(<span class="st">"Hello, world!"</span>);
+}</code>
+
+            <p>To start using Rust, install the official toolchain manager <strong>rustup</strong>. It handles compiler
+                versions, target platforms, and related tools from a single command-line interface.</p>
+
+            <ul>
+                <li>Install rustup: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</li>
+                <li>Create a new project: cargo new my_project</li>
+                <li>Build and run: cargo run</li>
+                <li>Check for errors without producing a binary: cargo check</li>
+            </ul>
+        </section>
+
+        <!-- ── 2. Ownership and Borrowing ── -->
+        <section class="main-section" id="Ownership_and_Borrowing">
+            <header>Ownership and Borrowing</header>
+
+            <p>Ownership is Rust's most distinctive feature. Every value has exactly one <strong>owner</strong> — the
+                variable
+                that holds it. When the owner goes out of scope, the value is automatically dropped and its memory is
+                freed,
+                with no garbage collector involved.</p>
+
+            <p>Moving a value transfers ownership to a new variable. The original variable becomes invalid and the
+                compiler
+                will refuse to compile any code that attempts to use it after the move.</p>
+
+            <code><span class="kw">let</span> s1 = String::from(<span class="st">"hello"</span>);
+<span class="kw">let</span> s2 = s1;  <span class="cm">// s1 is moved; s1 is no longer valid</span>
+ 
+<span class="cm">// Use .clone() to make a deep copy instead:</span>
+<span class="kw">let</span> s3 = s2.clone();
+println!(<span class="st">"s2={}, s3={}"</span>, s2, s3);</code>
+
+            <p><strong>Borrowing</strong> lets you reference a value without taking ownership. An immutable borrow
+                allows many
+                simultaneous readers. A mutable borrow allows exactly one writer and no simultaneous readers at the same
+                time.
+            </p>
+
+            <code><span class="kw">fn</span> <span class="fn">length</span>(s: &amp;String) -&gt; usize {
+    s.len()
+}
+ 
+<span class="kw">fn</span> <span class="fn">main</span>() {
+    <span class="kw">let</span> s = String::from(<span class="st">"hello"</span>);
+    <span class="kw">let</span> n = length(&amp;s);
+    println!(<span class="st">"'{}' has {} characters."</span>, s, n);
+}</code>
+
+            <ul>
+                <li>You may have any number of immutable references active at the same time.</li>
+                <li>You may have at most one mutable reference at a time.</li>
+                <li>Mutable and immutable references cannot coexist in the same scope.</li>
+            </ul>
+        </section>
+
+        <!-- ── 3. Data Types ── -->
+        <section class="main-section" id="Data_Types">
+            <header>Data Types</header>
+
+            <p>Rust is <strong>statically typed</strong> — the compiler must know the type of every variable at compile
+                time.
+                In most cases the compiler can infer the type from context, but you can also annotate it explicitly with
+                a colon
+                after the variable name.</p>
+
+            <p>Scalar types represent a single value. Rust has four scalar categories: signed and unsigned integers,
+                floating-point numbers, booleans, and Unicode characters.</p>
+
+            <code><span class="kw">let</span> count: <span class="nb">i32</span>  = -42;
+<span class="kw">let</span> ratio: <span class="nb">f64</span>  = 3.14159;
+<span class="kw">let</span> flag:  <span class="nb">bool</span> = <span class="kw">true</span>;
+<span class="kw">let</span> glyph: <span class="nb">char</span> = <span class="st">'R'</span>;</code>
+
+            <p>Compound types group multiple values into one. <strong>Tuples</strong> have a fixed length and can mix
+                types;
+                <strong>arrays</strong> have a fixed length and a single element type. Both are stack-allocated and have
+                their
+                size known at compile time.
+            </p>
+
+            <code><span class="kw">let</span> pair: (<span class="nb">i32</span>, <span class="nb">f64</span>) = (1, 2.5);
+<span class="kw">let</span> first = pair.0;
+ 
+<span class="kw">let</span> months: [&amp;str; 3] = [<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>];
+<span class="kw">let</span> jan = months[0];</code>
+
+            <ul>
+                <li>Integer sizes available: i8/u8, i16/u16, i32/u32, i64/u64, i128/u128, isize/usize.</li>
+                <li>The default integer type inferred by the compiler is i32.</li>
+                <li>The default floating-point type is f64 due to its precision on modern CPUs.</li>
+            </ul>
+        </section>
+
+        <!-- ── 4. Control Flow ── -->
+        <section class="main-section" id="Control_Flow">
+            <header>Control Flow</header>
+
+            <p>Rust's most common control-flow constructs are <strong>if</strong> expressions, <strong>loop</strong>,
+                <strong>while</strong>, and <strong>for</strong>. Unlike many languages, if is an expression in Rust —
+                it
+                evaluates to a value and can appear on the right-hand side of a let binding.
+            </p>
+
+            <code><span class="kw">let</span> n = 7;
+<span class="kw">let</span> label = <span class="kw">if</span> n % 2 == 0 { <span class="st">"even"</span> } <span class="kw">else</span> { <span class="st">"odd"</span> };
+println!(<span class="st">"{} is {}"</span>, n, label);</code>
+
+            <p>The <strong>for</strong> loop is preferred for iterating over collections. It is bounds-safe by default —
+                no
+                index arithmetic that could go out of range. The loop keyword creates an infinite loop; use break with
+                an
+                optional value to exit and return data.</p>
+
+            <code><span class="kw">for</span> i <span class="kw">in</span> 1..=5 {
+    print!(<span class="st">"{} "</span>, i);
+}
+ 
+<span class="kw">let</span> <span class="kw">mut</span> counter = 0;
+<span class="kw">let</span> result = <span class="kw">loop</span> {
+    counter += 1;
+    <span class="kw">if</span> counter == 10 { <span class="kw">break</span> counter * 2; }
+};</code>
+
+            <p>The <strong>match</strong> expression pattern-matches a value against a series of arms. The compiler
+                enforces
+                exhaustiveness — every possible value must be covered, preventing unhandled cases at runtime.</p>
+
+            <ul>
+                <li>Use _ as a wildcard arm to catch all remaining cases in a match expression.</li>
+                <li>Match guards add extra conditions to an arm: x if x &lt; 0 =&gt; ...</li>
+                <li>Ranges are valid patterns in match arms: 1..=9 =&gt; "single digit"</li>
+            </ul>
+        </section>
+
+        <!-- ── 5. Structs and Enums ── -->
+        <section class="main-section" id="Structs_and_Enums">
+            <header>Structs and Enums</header>
+
+            <p>A <strong>struct</strong> lets you package related pieces of data under a single named type. Fields are
+                named
+                and typed, and an impl block attaches methods and associated functions to the struct.</p>
+
+            <code><span class="kw">struct</span> <span class="fn">Point</span> {
+    x: <span class="nb">f64</span>,
+    y: <span class="nb">f64</span>,
+}
+ 
+<span class="kw">impl</span> Point {
+    <span class="kw">fn</span> <span class="fn">distance</span>(&amp;self) -&gt; <span class="nb">f64</span> {
+        (self.x.powi(2) + self.y.powi(2)).sqrt()
+    }
+}</code>
+
+            <p>An <strong>enum</strong> defines a type that can be one of several named variants. Each variant can carry
+                different data. Rust's enums are algebraic data types — far more expressive than enums in C or Java.</p>
+
+            <p>The standard library's <strong>Option&lt;T&gt;</strong> enum replaces null entirely. A value is either
+                Some(value) or None, and you must explicitly handle both cases, eliminating null-pointer errors at
+                compile time.
+            </p>
+
+            <code><span class="kw">enum</span> <span class="fn">Shape</span> {
+    Circle(<span class="nb">f64</span>),               <span class="cm">// radius</span>
+    Rectangle(<span class="nb">f64</span>, <span class="nb">f64</span>),      <span class="cm">// width, height</span>
+    Triangle(<span class="nb">f64</span>, <span class="nb">f64</span>, <span class="nb">f64</span>),  <span class="cm">// three sides</span>
+}</code>
+
+            <ul>
+                <li>Use #[derive(Debug)] above a struct or enum to enable print formatting with {:?}.</li>
+                <li>Tuple structs look like struct Meters(f64); — useful for newtype wrappers.</li>
+                <li>Unit structs have no fields and are useful as type-level markers.</li>
+            </ul>
+        </section>
+
+        <!-- ── 6. Error Handling ── -->
+        <section class="main-section" id="Error_Handling">
+            <header>Error Handling</header>
+
+            <p>Rust separates errors into <strong>recoverable</strong> and <strong>unrecoverable</strong> categories.
+                Recoverable errors — like a missing file or a network timeout — are represented by Result&lt;T, E&gt;.
+                Unrecoverable errors trigger panic!, which unwinds the stack and terminates the thread.</p>
+
+            <p>The <strong>Result</strong> enum has two variants: Ok(T) wraps a success value, and Err(E) wraps an
+                error. The
+                caller is forced to handle both variants, making error paths explicit and impossible to silently ignore.
+            </p>
+
+            <code><span class="kw">use</span> std::fs;
+ 
+<span class="kw">fn</span> <span class="fn">read_config</span>() -&gt; Result&lt;String, std::io::Error&gt; {
+    <span class="kw">let</span> contents = fs::read_to_string(<span class="st">"config.toml"</span>)?;
+    Ok(contents)
+}</code>
+
+            <p>The <strong>?</strong> operator propagates errors automatically. If the expression evaluates to Err, the
+                function returns that error immediately. If it evaluates to Ok, the inner value is unwrapped and
+                execution
+                continues — removing most boilerplate from error propagation.</p>
+
+            <p>When prototyping, you can use <strong>unwrap()</strong> or <strong>expect("message")</strong> to get the
+                success value directly, panicking if it is an Err. In production code, always prefer proper error
+                propagation
+                with ? or explicit match handling.</p>
+
+            <ul>
+                <li>Use unwrap() or expect() only in tests or early prototypes where panicking is acceptable.</li>
+                <li>The thiserror crate provides a derive macro for ergonomic custom error types in libraries.</li>
+                <li>The anyhow crate provides a flexible error type for applications where type precision matters less.
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
